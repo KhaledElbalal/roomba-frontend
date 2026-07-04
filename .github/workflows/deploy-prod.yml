@@ -128,7 +128,7 @@ jobs:
                   AuthenticationConfiguration: {AccessRoleArn: $role},
                   AutoDeploymentsEnabled: false
                 }')" \
-              --instance-configuration "InstanceRoleArn=${INSTANCE_ROLE_ARN}" \
+              --instance-configuration "Cpu=512,Memory=1024,InstanceRoleArn=${INSTANCE_ROLE_ARN}" \
               --auto-scaling-configuration-arn "${SCALING_CONFIG_ARN}" \
               --health-check-configuration "Protocol=HTTP,Path=/")
             SERVICE_ARN=$(echo "$RESULT" | jq -r '.Service.ServiceArn')
