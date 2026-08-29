@@ -13,7 +13,7 @@ const mark = (
   <>
     <path
       d="M73 24.3 A38 38 0 1 1 47 24.3"
-      stroke="var(--blue)"
+      stroke="var(--accent)"
       strokeWidth={10}
       strokeLinecap="round"
     />
@@ -26,7 +26,7 @@ export type LandingPageProps = {
   animate?: boolean;
 };
 
-export function LandingPage({ accent = "#4C8DFF", animate = true }: LandingPageProps) {
+export function LandingPage({ accent = "#EC5B4C", animate = true }: LandingPageProps) {
   const rootRef = React.useRef<HTMLDivElement>(null);
 
   React.useEffect(() => {
@@ -38,7 +38,7 @@ export function LandingPage({ accent = "#4C8DFF", animate = true }: LandingPageP
       (typeof window.matchMedia === "function" &&
         window.matchMedia("(prefers-reduced-motion: reduce)").matches);
 
-    if (accent) root.style.setProperty("--blue", accent);
+    if (accent) root.style.setProperty("--accent", accent);
 
     const q = <T extends Element = HTMLElement>(sel: string) =>
       root.querySelector<T>(sel);
@@ -65,7 +65,7 @@ export function LandingPage({ accent = "#4C8DFF", animate = true }: LandingPageP
         labelColor = "var(--muted)";
       } else if (state === "current") {
         icon =
-          '<span style="flex:none;width:16px;height:16px;border-radius:50%;border:2px solid var(--blue);display:grid;place-items:center;"><span style="width:5px;height:5px;border-radius:50%;background:var(--blue);animation:roomba-landing-pulse 1s ease-in-out infinite;"></span></span>';
+          '<span style="flex:none;width:16px;height:16px;border-radius:50%;border:2px solid var(--accent);display:grid;place-items:center;"><span style="width:5px;height:5px;border-radius:50%;background:var(--accent);animation:roomba-landing-pulse 1s ease-in-out infinite;"></span></span>';
         labelColor = "var(--paper)";
       } else {
         icon =
@@ -87,7 +87,7 @@ export function LandingPage({ accent = "#4C8DFF", animate = true }: LandingPageP
         const val = meta.slice(ci + 1);
         if (type === "chip")
           metaHtml =
-            '<span class="rl-mono" style="font-size:10.5px;color:var(--signal);background:rgba(155,194,255,0.1);border-radius:5px;padding:2px 6px;">' +
+            '<span class="rl-mono" style="font-size:10.5px;color:var(--signal);background:rgba(249,168,161,0.1);border-radius:5px;padding:2px 6px;">' +
             val +
             "</span>";
         else if (type === "time")
@@ -97,12 +97,12 @@ export function LandingPage({ accent = "#4C8DFF", animate = true }: LandingPageP
             "</span>";
         else if (type === "pr")
           metaHtml =
-            '<span class="rl-mono" style="font-size:11px;color:var(--blue-dim);">' +
+            '<span class="rl-mono" style="font-size:11px;color:var(--accent-dim);">' +
             val +
             "</span>";
         else if (type === "dots")
           metaHtml =
-            '<span class="rl-mono" style="font-size:12px;color:var(--blue-dim);animation:roomba-landing-pulse 1.1s ease-in-out infinite;">···</span>';
+            '<span class="rl-mono" style="font-size:12px;color:var(--accent-dim);animation:roomba-landing-pulse 1.1s ease-in-out infinite;">···</span>';
       }
       return (
         '<div style="display:flex; align-items:center; gap:11px;">' +
@@ -125,10 +125,10 @@ export function LandingPage({ accent = "#4C8DFF", animate = true }: LandingPageP
         el.innerHTML =
           '<span style="width:6px; height:6px; border-radius:50%; background:var(--green-fg);"></span>succeeded';
       } else {
-        el.style.color = "var(--blue-dim)";
-        el.style.background = "rgba(76,141,255,0.13)";
+        el.style.color = "var(--accent-dim)";
+        el.style.background = "rgba(236,91,76,0.13)";
         el.innerHTML =
-          '<span style="width:6px; height:6px; border-radius:50%; background:var(--blue); animation:roomba-landing-pulse 1.3s ease-in-out infinite;"></span>running';
+          '<span style="width:6px; height:6px; border-radius:50%; background:var(--accent); animation:roomba-landing-pulse 1.3s ease-in-out infinite;"></span>running';
       }
     };
 
@@ -414,9 +414,9 @@ export function LandingPage({ accent = "#4C8DFF", animate = true }: LandingPageP
         if (glow) {
           indicator.style.background = "transparent";
           indicator.style.boxShadow =
-            "0 0 0 1.5px var(--blue), 0 0 22px 3px rgba(76,141,255,0.5)";
+            "0 0 0 1.5px var(--accent), 0 0 22px 3px rgba(236,91,76,0.5)";
         } else {
-          indicator.style.background = "rgba(76,141,255,0.16)";
+          indicator.style.background = "rgba(236,91,76,0.16)";
           indicator.style.boxShadow = "none";
         }
       };
@@ -438,7 +438,7 @@ export function LandingPage({ accent = "#4C8DFF", animate = true }: LandingPageP
         clearTimeout(pillTimer);
         Object.keys(navLinks).forEach((k) => {
           const a = navLinks[k];
-          if (a) a.style.color = k === target ? "var(--blue-dim)" : "var(--muted)";
+          if (a) a.style.color = k === target ? "var(--accent-dim)" : "var(--muted)";
         });
         if (target === "cta") {
           positionPill(startBtn, true);
@@ -568,14 +568,14 @@ export function LandingPage({ accent = "#4C8DFF", animate = true }: LandingPageP
         btn.style.pointerEvents = "none";
       }
       if (card) {
-        card.style.borderColor = "var(--blue)";
+        card.style.borderColor = "var(--accent)";
         card.style.boxShadow =
-          "0 0 0 1px rgba(76,141,255,0.55), 0 40px 90px rgba(76,141,255,0.18)";
+          "0 0 0 1px rgba(236,91,76,0.55), 0 40px 90px rgba(236,91,76,0.18)";
       }
       if (iso) iso.textContent = "iso-9c2";
       if (note) {
         note.textContent = "authorized · agent spawned → iso-9c2";
-        note.style.color = "var(--blue-dim)";
+        note.style.color = "var(--accent-dim)";
       }
       const phases = [
         { spend: 0.0, rows: [["Clone repository", "current", "dots"], ["Plan changes", "pending", ""], ["Apply fix", "pending", ""], ["Run test suite", "pending", ""], ["Open pull request", "pending", ""]] },
@@ -652,12 +652,12 @@ export function LandingPage({ accent = "#4C8DFF", animate = true }: LandingPageP
     fontSize: "12px",
     letterSpacing: "0.16em",
     textTransform: "uppercase",
-    color: "var(--blue-dim)",
+    color: "var(--accent-dim)",
     marginBottom: "16px",
   };
   const bullet = (text: string) => (
     <div style={{ display: "flex", gap: "12px", alignItems: "flex-start" }}>
-      <span style={{ color: "var(--blue)", marginTop: "2px" }}>▪</span>
+      <span style={{ color: "var(--accent)", marginTop: "2px" }}>▪</span>
       <span style={{ fontSize: "14.5px", lineHeight: 1.55, color: "var(--paper)" }}>
         {text}
       </span>
@@ -712,7 +712,7 @@ export function LandingPage({ accent = "#4C8DFF", animate = true }: LandingPageP
                 left: 0,
                 width: 0,
                 height: 0,
-                background: "rgba(76,141,255,0.16)",
+                background: "rgba(236,91,76,0.16)",
                 borderRadius: "8px",
                 opacity: 0,
                 pointerEvents: "none",
@@ -776,11 +776,11 @@ export function LandingPage({ accent = "#4C8DFF", animate = true }: LandingPageP
                   fontSize: "13.5px",
                   fontWeight: 600,
                   color: "var(--void)",
-                  background: "var(--blue)",
+                  background: "var(--accent)",
                   borderRadius: "8px",
                   padding: "9px 16px",
                   textDecoration: "none",
-                  boxShadow: "0 0 0 1px rgba(76,141,255,0.4)",
+                  boxShadow: "0 0 0 1px rgba(236,91,76,0.4)",
                   transition: "transform 0.4s cubic-bezier(.2,.7,.2,1), background 0.2s ease",
                 }}
               >
@@ -906,11 +906,11 @@ export function LandingPage({ accent = "#4C8DFF", animate = true }: LandingPageP
                 fontSize: "15px",
                 fontWeight: 600,
                 color: "var(--void)",
-                background: "var(--blue)",
+                background: "var(--accent)",
                 borderRadius: "10px",
                 padding: "13px",
                 textDecoration: "none",
-                boxShadow: "0 10px 30px rgba(76,141,255,0.25)",
+                boxShadow: "0 10px 30px rgba(236,91,76,0.25)",
               }}
             >
               Start free
@@ -976,7 +976,7 @@ export function LandingPage({ accent = "#4C8DFF", animate = true }: LandingPageP
                   width: "6px",
                   height: "6px",
                   borderRadius: "50%",
-                  background: "var(--blue)",
+                  background: "var(--accent)",
                 }}
               />
               autonomous SWE agents · Linear-native
@@ -992,7 +992,7 @@ export function LandingPage({ accent = "#4C8DFF", animate = true }: LandingPageP
                 margin: "0 0 24px",
               }}
             >
-              Close the <span style={{ color: "var(--blue)" }}>loop</span> on your backlog.
+              Close the <span style={{ color: "var(--accent)" }}>loop</span> on your backlog.
             </h1>
             <p
               data-hero
@@ -1024,11 +1024,11 @@ export function LandingPage({ accent = "#4C8DFF", animate = true }: LandingPageP
                   fontSize: "15px",
                   fontWeight: 600,
                   color: "var(--void)",
-                  background: "var(--blue)",
+                  background: "var(--accent)",
                   borderRadius: "10px",
                   padding: "14px 24px",
                   textDecoration: "none",
-                  boxShadow: "0 10px 30px rgba(76,141,255,0.25)",
+                  boxShadow: "0 10px 30px rgba(236,91,76,0.25)",
                   transition: "background 0.2s ease",
                 }}
               >
@@ -1089,8 +1089,8 @@ export function LandingPage({ accent = "#4C8DFF", animate = true }: LandingPageP
                     fontSize: "11px",
                     padding: "4px 10px",
                     borderRadius: "20px",
-                    color: "var(--blue-dim)",
-                    background: "rgba(76,141,255,0.13)",
+                    color: "var(--accent-dim)",
+                    background: "rgba(236,91,76,0.13)",
                   }}
                 >
                   <span
@@ -1098,13 +1098,13 @@ export function LandingPage({ accent = "#4C8DFF", animate = true }: LandingPageP
                       width: "6px",
                       height: "6px",
                       borderRadius: "50%",
-                      background: "var(--blue)",
+                      background: "var(--accent)",
                       animation: "roomba-landing-pulse 1.3s ease-in-out infinite",
                     }}
                   />
                   running
                 </span>
-                <span className="rl-mono" style={{ fontSize: "12px", color: "var(--blue-dim)" }}>
+                <span className="rl-mono" style={{ fontSize: "12px", color: "var(--accent-dim)" }}>
                   ROO-2287
                 </span>
               </div>
@@ -1171,7 +1171,7 @@ export function LandingPage({ accent = "#4C8DFF", animate = true }: LandingPageP
                   style={{
                     width: "12.4%",
                     height: "100%",
-                    background: "var(--blue)",
+                    background: "var(--accent)",
                     borderRadius: "6px",
                     transition: "width 0.6s cubic-bezier(.3,.85,.3,1)",
                   }}
@@ -1257,7 +1257,7 @@ export function LandingPage({ accent = "#4C8DFF", animate = true }: LandingPageP
               data-step
               style={{ padding: "26px 24px", borderLeft: i === 0 ? undefined : "1px solid var(--slate)" }}
             >
-              <div className="rl-mono" style={{ fontSize: "13px", color: "var(--blue)", marginBottom: "18px" }}>
+              <div className="rl-mono" style={{ fontSize: "13px", color: "var(--accent)", marginBottom: "18px" }}>
                 {n}
               </div>
               <div style={{ fontSize: "16px", fontWeight: 600, marginBottom: "8px" }}>{title}</div>
@@ -1347,7 +1347,7 @@ export function LandingPage({ accent = "#4C8DFF", animate = true }: LandingPageP
                 <span style={{ width: "6px", height: "6px", borderRadius: "50%", background: "var(--green-fg)" }} />
                 succeeded
               </span>
-              <span className="rl-mono" style={{ fontSize: "12px", color: "var(--blue-dim)", flex: "none" }}>
+              <span className="rl-mono" style={{ fontSize: "12px", color: "var(--accent-dim)", flex: "none" }}>
                 ROO-238
               </span>
               <span
@@ -1392,9 +1392,9 @@ export function LandingPage({ accent = "#4C8DFF", animate = true }: LandingPageP
           </div>
           <div style={{ padding: "14px 20px", display: "flex", flexDirection: "column", gap: "9px" }}>
             <TraceRow tag="GIT" tagColor="var(--muted)" title="Clone repository" barColor="#33415A" left="0%" width="3%" />
-            <TraceRow tag="LLM" tagColor="var(--blue-dim)" title="Plan changes" barColor="#4C8DFF" left="3%" width="15%" cost="$0.46" />
+            <TraceRow tag="LLM" tagColor="var(--accent-dim)" title="Plan changes" barColor="#EC5B4C" left="3%" width="15%" cost="$0.46" />
             <TraceRow tag="RUN" tagColor="var(--muted)" title="Run test suite" barColor="#33415A" left="18%" width="11%" />
-            <TraceRow tag="LLM" tagColor="var(--blue-dim)" title="Apply fix" fallback="gpt-4o" barColor="#4C8DFF" left="29%" width="30%" cost="$0.51" />
+            <TraceRow tag="LLM" tagColor="var(--accent-dim)" title="Apply fix" fallback="gpt-4o" barColor="#EC5B4C" left="29%" width="30%" cost="$0.51" />
             <TraceRow tag="PR" tagColor="var(--green-fg)" tagBorder="var(--green-fg)" title="Open pull request #1284" barColor="#33415A" left="96%" width="4%" />
           </div>
         </div>
@@ -1423,9 +1423,9 @@ export function LandingPage({ accent = "#4C8DFF", animate = true }: LandingPageP
               boxShadow: "0 30px 70px rgba(0,0,0,0.4)",
             }}
           >
-            <LeashRow name="Spend leash" value="$1.18 / $5.00 · authorized" width="24%" color="var(--blue)" />
+            <LeashRow name="Spend leash" value="$1.18 / $5.00 · authorized" width="24%" color="var(--accent)" />
             <div style={{ height: "22px" }} />
-            <LeashRow name="Iteration leash" value="14 / 25" width="56%" color="var(--blue)" />
+            <LeashRow name="Iteration leash" value="14 / 25" width="56%" color="var(--accent)" />
           </div>
           <div
             style={{
@@ -1567,7 +1567,7 @@ export function LandingPage({ accent = "#4C8DFF", animate = true }: LandingPageP
                     padding: "4px 9px",
                     borderRadius: "5px",
                     color: r === "30d" ? "var(--void)" : "var(--muteddim)",
-                    background: r === "30d" ? "var(--blue)" : "transparent",
+                    background: r === "30d" ? "var(--accent)" : "transparent",
                   }}
                 >
                   {r}
@@ -1713,7 +1713,7 @@ export function LandingPage({ accent = "#4C8DFF", animate = true }: LandingPageP
                   <span style={{ width: "6px", height: "6px", borderRadius: "50%", background: "var(--amber)" }} />
                   waiting for authorization
                 </span>
-                <span className="rl-mono" style={{ fontSize: "12px", color: "var(--blue-dim)" }}>
+                <span className="rl-mono" style={{ fontSize: "12px", color: "var(--accent-dim)" }}>
                   YOUR-1
                 </span>
               </div>
@@ -1758,7 +1758,7 @@ export function LandingPage({ accent = "#4C8DFF", animate = true }: LandingPageP
                   style={{
                     width: "0%",
                     height: "100%",
-                    background: "var(--blue)",
+                    background: "var(--accent)",
                     borderRadius: "6px",
                     transition: "width 0.6s cubic-bezier(.3,.85,.3,1)",
                   }}
@@ -1797,12 +1797,12 @@ export function LandingPage({ accent = "#4C8DFF", animate = true }: LandingPageP
                 fontSize: "15px",
                 fontWeight: 600,
                 color: "var(--void)",
-                background: "var(--blue)",
+                background: "var(--accent)",
                 border: "none",
                 borderRadius: "10px",
                 padding: "14px 24px",
                 cursor: "pointer",
-                boxShadow: "0 10px 30px rgba(76,141,255,0.25)",
+                boxShadow: "0 10px 30px rgba(236,91,76,0.25)",
                 transition: "background 0.3s ease, opacity 0.3s ease",
               }}
             >
@@ -1858,7 +1858,7 @@ export function LandingPage({ accent = "#4C8DFF", animate = true }: LandingPageP
                 display: "inline-block",
                 width: "8px",
                 height: "15px",
-                background: "var(--blue)",
+                background: "var(--accent)",
                 marginLeft: "1px",
                 animation: "roomba-landing-pulse 1.1s steps(1) infinite",
               }}
@@ -1911,7 +1911,7 @@ export function LandingPage({ accent = "#4C8DFF", animate = true }: LandingPageP
                       textDecoration: "none",
                     }}
                   >
-                    <span className="rl-mono" style={{ fontSize: "13px", color: "var(--blue-dim)" }}>
+                    <span className="rl-mono" style={{ fontSize: "13px", color: "var(--accent-dim)" }}>
                       {cmd}
                     </span>
                     <span style={{ fontSize: "12.5px", color: "var(--muted)" }}>{desc}</span>
@@ -2022,14 +2022,14 @@ function StepRow({
           width: "16px",
           height: "16px",
           borderRadius: "50%",
-          border: "2px solid var(--blue)",
+          border: "2px solid var(--accent)",
           display: "grid",
           placeItems: "center",
         }}
       >
         <span
           className="rl-pulse"
-          style={{ width: "5px", height: "5px", borderRadius: "50%", background: "var(--blue)" }}
+          style={{ width: "5px", height: "5px", borderRadius: "50%", background: "var(--accent)" }}
         />
       </span>
     );
@@ -2078,7 +2078,7 @@ function StepRow({
           style={{
             fontSize: "10.5px",
             color: "var(--signal)",
-            background: "rgba(155,194,255,0.1)",
+            background: "rgba(249,168,161,0.1)",
             borderRadius: "5px",
             padding: "2px 6px",
           }}
@@ -2194,7 +2194,7 @@ function TraceRow({
             style={{
               fontSize: "10.5px",
               color: "var(--signal)",
-              background: "rgba(155,194,255,0.1)",
+              background: "rgba(249,168,161,0.1)",
               borderRadius: "5px",
               padding: "2px 6px",
             }}

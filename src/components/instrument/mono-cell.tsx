@@ -2,7 +2,7 @@ import { cn } from "@/lib/utils";
 
 /**
  * Monospace, tabular-aligned numeric cell for costs/durations/counts/timestamps.
- * Right-aligned by default; `signal` tints it Roomba light-blue (use for the
+ * Right-aligned by default; `signal` tints it Roomba light-red (use for the
  * headline cost figure).
  */
 export function MonoCell({
