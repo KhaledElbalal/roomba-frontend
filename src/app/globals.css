@@ -15,9 +15,9 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
-  Roomba design system — dark-first, blue-toned. Tokens are OKLCH, derived from
+  Roomba design system — dark-first, red-accented. Tokens are OKLCH, derived from
   the brand hexes (see design_handoff_roomba/). `:root` holds light; `.dark` holds
-  the primary (dark) theme. Brand extras: --void (page black), --signal (light blue).
+  the primary (dark) theme. Brand extras: --void (page black), --signal (light red).
 */
 
 @theme inline {
@@ -80,7 +80,7 @@
   --popover: oklch(0.9750 0.0060 264.50);
   --popover-foreground: oklch(0.1689 0.0200 265.79);
 
-  --primary: oklch(0.4839 0.2070 264.13); /* Deep #1E4FD1 — primary on light */
+  --primary: oklch(0.4839 0.2070 25.15); /* Deep #B70014 — primary on light */
   --primary-foreground: oklch(0.9750 0.0060 264.50);
 
   --secondary: oklch(0.9100 0.0160 264.50);
@@ -89,7 +89,7 @@
   --muted: oklch(0.9100 0.0160 264.50);
   --muted-foreground: oklch(0.5088 0.0327 263.26); /* MutedDim #5C6679 */
 
-  --accent: oklch(0.8084 0.0966 259.17); /* Signal #9BC2FF */
+  --accent: oklch(0.8084 0.0966 25.32); /* Signal #F9A8A1 */
   --accent-foreground: oklch(0.1689 0.0200 265.79);
 
   --destructive: oklch(0.6043 0.2005 20.94); /* #E03B4A */
@@ -97,26 +97,26 @@
 
   --border: oklch(0.8800 0.0140 264.50);
   --input: oklch(0.8800 0.0140 264.50);
-  --ring: oklch(0.6578 0.1822 260.74); /* Roomba Blue #4C8DFF */
+  --ring: oklch(0.6578 0.1822 28.66); /* Roomba Red #EC5B4C */
 
-  --chart-1: oklch(0.6578 0.1822 260.74);
-  --chart-2: oklch(0.8084 0.0966 259.17);
-  --chart-3: oklch(0.4839 0.2070 264.13);
-  --chart-4: oklch(0.6681 0.0304 263.36);
+  --chart-1: oklch(0.6578 0.1822 28.66);
+  --chart-2: oklch(0.8084 0.0966 25.32);
+  --chart-3: oklch(0.4839 0.2070 25.15);
+  --chart-4: oklch(0.6681 0.0304 26.60);
   --chart-5: oklch(0.2519 0.0286 263.85);
 
   --sidebar: oklch(0.9750 0.0060 264.50);
   --sidebar-foreground: oklch(0.1689 0.0200 265.79);
-  --sidebar-primary: oklch(0.4839 0.2070 264.13);
+  --sidebar-primary: oklch(0.4839 0.2070 25.15);
   --sidebar-primary-foreground: oklch(0.9750 0.0060 264.50);
   --sidebar-accent: oklch(0.9100 0.0160 264.50);
   --sidebar-accent-foreground: oklch(0.2519 0.0286 263.85);
   --sidebar-border: oklch(0.8800 0.0140 264.50);
-  --sidebar-ring: oklch(0.6578 0.1822 260.74);
+  --sidebar-ring: oklch(0.6578 0.1822 28.66);
 
   /* Brand extras (outside shadcn's contract; use as bg-void / text-signal). */
   --void: oklch(0.1443 0.0143 262.10); /* #070A10 */
-  --signal: oklch(0.8084 0.0966 259.17); /* #9BC2FF */
+  --signal: oklch(0.8084 0.0966 25.32); /* #F9A8A1 */
 }
 
 .dark {
@@ -129,42 +129,42 @@
   --popover: oklch(0.1995 0.0198 262.02); /* Surface2 #11161F */
   --popover-foreground: oklch(0.9422 0.0145 264.50);
 
-  --primary: oklch(0.6578 0.1822 260.74); /* Roomba Blue #4C8DFF */
+  --primary: oklch(0.6578 0.1822 28.66); /* Roomba Red #EC5B4C */
   --primary-foreground: oklch(0.1443 0.0143 262.10);
 
   --secondary: oklch(0.2519 0.0286 263.85); /* Slate #1B2230 */
   --secondary-foreground: oklch(0.9422 0.0145 264.50);
 
   --muted: oklch(0.2519 0.0286 263.85);
-  --muted-foreground: oklch(0.6681 0.0304 263.36); /* Muted #8B95A8 */
+  --muted-foreground: oklch(0.6681 0.0304 26.60); /* Muted #8B95A8 */
 
   --accent: oklch(0.2843 0.0300 262.75); /* Border2 #222A39 — subtle hover fill */
-  --accent-foreground: oklch(0.8084 0.0966 259.17); /* Signal text on hover */
+  --accent-foreground: oklch(0.8084 0.0966 25.32); /* Signal text on hover */
 
   --destructive: oklch(0.6934 0.1976 18.99); /* #FF5C6A */
   --destructive-foreground: oklch(0.1443 0.0143 262.10);
 
   --border: oklch(0.2519 0.0286 263.85); /* Slate #1B2230 */
   --input: oklch(0.2843 0.0300 262.75); /* Border2 #222A39 */
-  --ring: oklch(0.6578 0.1822 260.74); /* Roomba Blue */
+  --ring: oklch(0.6578 0.1822 28.66); /* Roomba Red */
 
-  --chart-1: oklch(0.6578 0.1822 260.74);
-  --chart-2: oklch(0.8084 0.0966 259.17);
-  --chart-3: oklch(0.4839 0.2070 264.13);
-  --chart-4: oklch(0.6681 0.0304 263.36);
+  --chart-1: oklch(0.6578 0.1822 28.66);
+  --chart-2: oklch(0.8084 0.0966 25.32);
+  --chart-3: oklch(0.4839 0.2070 25.15);
+  --chart-4: oklch(0.6681 0.0304 26.60);
   --chart-5: oklch(0.9422 0.0145 264.50);
 
   --sidebar: oklch(0.1689 0.0200 265.79); /* Ink */
   --sidebar-foreground: oklch(0.9422 0.0145 264.50);
-  --sidebar-primary: oklch(0.6578 0.1822 260.74);
+  --sidebar-primary: oklch(0.6578 0.1822 28.66);
   --sidebar-primary-foreground: oklch(0.1443 0.0143 262.10);
   --sidebar-accent: oklch(0.2519 0.0286 263.85);
   --sidebar-accent-foreground: oklch(0.9422 0.0145 264.50);
   --sidebar-border: oklch(0.2519 0.0286 263.85);
-  --sidebar-ring: oklch(0.6578 0.1822 260.74);
+  --sidebar-ring: oklch(0.6578 0.1822 28.66);
 
   --void: oklch(0.1443 0.0143 262.10);
-  --signal: oklch(0.8084 0.0966 259.17);
+  --signal: oklch(0.8084 0.0966 25.32);
 }
 
 @layer base {
@@ -179,7 +179,7 @@
   }
 }
 
-/* Brand motion: a small pulsing blue dot signals "live/active". */
+/* Brand motion: a small pulsing red dot signals "live/active". */
 @keyframes roomba-pulse {
   0%,
   100% {

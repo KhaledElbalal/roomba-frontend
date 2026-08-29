@@ -1,6 +1,6 @@
 import { cn } from "@/lib/utils";
 
-/** A small pulsing Roomba-Blue dot — the canonical "live / active" signal. */
+/** A small pulsing Roomba-Red dot — the canonical "live / active" signal. */
 export function LiveDot({ className }: { className?: string }) {
   return (
     <span

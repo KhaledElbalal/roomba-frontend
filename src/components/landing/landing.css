@@ -10,10 +10,10 @@
   --surface2: #11161f;
   --slate: #1b2230;
   --border2: #222a39;
-  --blue: #4c8dff;
-  --blue-dim: #6fa6ff;
-  --signal: #9bc2ff;
-  --deep: #1e4fd1;
+  --accent: #ec5b4c;
+  --accent-dim: #ff756d;
+  --signal: #f9a8a1;
+  --deep: #b70014;
   --paper: #e7ecf6;
   --muted: #8b95a8;
   --muteddim: #5c6679;
@@ -40,7 +40,7 @@
 }
 
 .roomba-landing ::selection {
-  background: rgba(76, 141, 255, 0.3);
+  background: rgba(236, 91, 76, 0.3);
   color: #fff;
 }
 
@@ -62,15 +62,15 @@
   0%,
   100% {
     box-shadow:
-      0 0 0 1px rgba(76, 141, 255, 0.4),
-      0 8px 24px rgba(76, 141, 255, 0.25),
-      0 0 0 0 rgba(76, 141, 255, 0);
+      0 0 0 1px rgba(236, 91, 76, 0.4),
+      0 8px 24px rgba(236, 91, 76, 0.25),
+      0 0 0 0 rgba(236, 91, 76, 0);
   }
   50% {
     box-shadow:
-      0 0 0 1px rgba(76, 141, 255, 0.7),
-      0 8px 24px rgba(76, 141, 255, 0.4),
-      0 0 0 7px rgba(76, 141, 255, 0.16);
+      0 0 0 1px rgba(236, 91, 76, 0.7),
+      0 8px 24px rgba(236, 91, 76, 0.4),
+      0 0 0 7px rgba(236, 91, 76, 0.16);
   }
 }
 /* Hero entrance is pure CSS (fill:both via JS) so the fold is never blank if JS is slow. */
@@ -149,7 +149,7 @@
   transition: border-color 0.2s ease;
 }
 .rl-email:focus {
-  border-color: var(--blue) !important;
+  border-color: var(--accent) !important;
 }
 .rl-run:hover {
   background: #5c9aff !important;

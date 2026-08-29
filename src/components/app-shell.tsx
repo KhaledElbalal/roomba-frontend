@@ -130,7 +130,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <Button
               asChild
               size="sm"
-              className="shadow-[0_0_0_1px_rgba(76,141,255,0.4),0_8px_22px_rgba(76,141,255,0.22)]"
+              className="shadow-[0_0_0_1px_rgba(236,91,76,0.4),0_8px_22px_rgba(236,91,76,0.22)]"
             >
               <Link href="/runs/new">
                 <Plus aria-hidden />

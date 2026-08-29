@@ -2,7 +2,7 @@ import { cn } from "@/lib/utils";
 import type { RunStatus } from "@/lib/types";
 import { LiveDot } from "./live-dot";
 
-// The canonical run status palette. These greens/ambers are the ONLY non-blue
+// The canonical run status palette. These greens/ambers are the ONLY non-red
 // colors in the product — color is signal, and it appears only on status.
 const STATUS: Record<
   RunStatus,
